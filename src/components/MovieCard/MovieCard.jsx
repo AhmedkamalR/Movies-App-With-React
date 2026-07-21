@@ -1,5 +1,5 @@
 import React, { useState,useContext } from "react";
-import "../MovieCard/style.css";
+import "./style.css";
 import { Link } from "react-router-dom";
 import { addToFavourites } from "../../store/actions/action";
 import { deletefromFavourites } from "../../store/actions/action";
