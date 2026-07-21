@@ -1,5 +1,5 @@
 import  "bootstrap/dist/css/bootstrap.min.css";
-import "../Home/Style.css";
+import "./Style.css";
 
 function Home (){
 
