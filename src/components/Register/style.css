@@ -1,17 +1,583 @@
-#main-container {
-    place-items: center center;
-    background-color: rgb(191, 217, 217);
+/* ===================================
+   MOVIES LAND - REGISTER PAGE
+=================================== */
+
+.movies-register-page {
+  min-height: calc(100vh - 72px);
+  min-height: calc(100dvh - 72px);
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+  margin: 0;
+
+  box-sizing: border-box;
+
+  font-family: "Montserrat", sans-serif;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.85)
+    ),
+    url("https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #080808;
+}
+
+/* ===================================
+   LANGUAGE SUPPORT
+=================================== */
+
+.movies-register-page[dir="ltr"] {
+  direction: ltr;
+  font-family: "Montserrat", sans-serif;
+}
+
+.movies-register-page[dir="rtl"] {
+  direction: rtl;
+  font-family: "Cairo", sans-serif;
+}
+
+/* ===================================
+   REGISTER CONTAINER
+=================================== */
+
+.movies-register-page #movies-register-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 100%;
+
+  margin: 0 auto;
+  padding: 0;
+
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* ===================================
+   REGISTER FORM CARD
+=================================== */
+
+.movies-register-page #movies-register-form {
+  width: 100%;
+  max-width: 480px;
+
+  padding: 35px 40px;
+  margin: 0;
+
+  background: rgba(10, 10, 10, 0.88) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6);
+
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* ===================================
+   MOVIES LAND BRAND
+=================================== */
+
+.movies-register-page .register-brand,
+.movies-register-page .register-brand span {
+  font-family: "Montserrat", sans-serif !important;
+}
+
+.movies-register-page .register-brand {
+  direction: ltr;
+  unicode-bidi: isolate;
+
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: #ffffff;
+  text-align: center;
+
+  margin-bottom: 25px;
+}
+
+.movies-register-page .register-brand span {
+  color: #f40612;
+}
+
+/* ===================================
+   REGISTER HEADING
+=================================== */
+
+.movies-register-page .register-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.movies-register-page .register-heading h1 {
+  color: #ffffff;
+
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.4;
+
+  margin: 0 0 10px;
+}
+
+.movies-register-page .register-heading p {
+  color: #bbbbbb;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  margin: 0;
+}
+
+/* ===================================
+   FORM FIELDS
+=================================== */
+
+.movies-register-page .register-field {
+  margin-bottom: 18px;
+  text-align: start;
+}
+
+.movies-register-page .form-label {
+  display: block;
+
+  color: #eeeeee;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  margin-bottom: 8px;
+
+  text-align: start;
+}
+
+.movies-register-page .form-control {
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 16px;
+
+  background-color: #202020;
+
+  border: 1px solid #383838;
+  border-radius: 8px;
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  text-align: start;
+
+  box-shadow: none;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.movies-register-page .form-control::placeholder {
+  color: #999999;
+  opacity: 1;
+}
+
+.movies-register-page .form-control:focus {
+  background-color: #262626;
+  color: #ffffff;
+
+  border-color: #f40612;
+
+  outline: none;
+
+  box-shadow: 0 0 0 3px rgba(244, 6, 18, 0.12);
+}
+
+/* ===================================
+   INPUT DIRECTION
+=================================== */
+
+.movies-register-page .form-control[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+.movies-register-page .form-control[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.movies-register-page .form-control[dir="auto"] {
+  text-align: start;
+}
+
+/* Empty Arabic Inputs */
+
+.movies-register-page[dir="rtl"]
+.form-control[dir="auto"]:placeholder-shown {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Empty English Inputs */
+
+.movies-register-page[dir="ltr"]
+.form-control[dir="auto"]:placeholder-shown {
+  direction: ltr;
+  text-align: left;
+}
+
+/* ===================================
+   VALIDATION STATES
+=================================== */
+
+.movies-register-page .form-control.is-invalid {
+  border-color: #ff4d57;
+
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+
+.movies-register-page .form-control.is-invalid:focus {
+  border-color: #ff4d57;
+
+  box-shadow: 0 0 0 3px rgba(255, 77, 87, 0.15);
+}
+
+/* Default Validation Icon */
+
+.movies-register-page .form-control.is-invalid {
+  padding-inline-start: 16px;
+  padding-inline-end: 42px;
+
+  background-position: right 14px center;
+}
+
+/* RTL Validation Icon */
+
+.movies-register-page .form-control.is-invalid:dir(rtl) {
+  background-position: left 14px center;
+}
+
+/* LTR Validation Icon */
+
+.movies-register-page .form-control.is-invalid:dir(ltr) {
+  background-position: right 14px center;
+}
+
+/* Empty Arabic Inputs With Errors */
+
+.movies-register-page[dir="rtl"]
+.form-control[dir="auto"].is-invalid:placeholder-shown {
+  padding-left: 42px;
+  padding-right: 16px;
+
+  background-position: left 14px center;
+}
+
+/* Empty English Inputs With Errors */
+
+.movies-register-page[dir="ltr"]
+.form-control[dir="auto"].is-invalid:placeholder-shown {
+  padding-left: 16px;
+  padding-right: 42px;
+
+  background-position: right 14px center;
+}
+
+/* ===================================
+   VALIDATION ERROR MESSAGES
+=================================== */
+
+.movies-register-page .invalid-feedback {
+  color: #ff626c;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+
+  margin-top: 6px;
+
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* ===================================
+   PASSWORD REQUIREMENTS
+=================================== */
+
+.movies-register-page .register-password-hint {
+  color: #aaaaaa;
+
+  font-size: 11px;
+  line-height: 1.7;
+
+  margin-top: 7px;
+
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* ===================================
+   BROWSER AUTOFILL
+=================================== */
+
+.movies-register-page .form-control:-webkit-autofill,
+.movies-register-page .form-control:-webkit-autofill:hover,
+.movies-register-page .form-control:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #202020 inset;
+  -webkit-text-fill-color: #ffffff;
+
+  caret-color: #ffffff;
+}
+
+/* ===================================
+   CREATE ACCOUNT BUTTON
+=================================== */
+
+.movies-register-page .movies-register-button {
+  width: 100%;
+  min-height: 50px;
+
+  margin-top: 8px;
+  padding: 12px 20px;
+
+  background-color: #f40612 !important;
+  color: #ffffff !important;
+
+  border: none !important;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.movies-register-page
+.movies-register-button:hover:not(:disabled) {
+  background-color: #c90812 !important;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 20px rgba(244, 6, 18, 0.3);
+}
+
+.movies-register-page .movies-register-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+  pointer-events: auto;
+
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================================
+   LOGIN LINK
+=================================== */
+
+.movies-register-page .register-login {
+  margin-top: 22px;
+
+  text-align: center;
+
+  color: #bbbbbb;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.movies-register-page .register-login a {
+  color: #ffffff;
+
+  font-weight: 800;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.movies-register-page .register-login a:hover {
+  color: #f40612;
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+
+.movies-register-page .register-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+
+  border-top: 1px solid #333333;
+
+  text-align: center;
+
+  color: #aaaaaa;
+
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.movies-register-page .register-footer span[dir="ltr"] {
+  display: inline-block;
+
+  direction: ltr;
+  unicode-bidi: isolate;
+
+  font-family: "Montserrat", sans-serif !important;
+}
+
+/* ===================================
+   ARABIC TYPOGRAPHY
+=================================== */
+
+.movies-register-page[dir="rtl"] .register-heading h1 {
+  font-weight: 800;
+  letter-spacing: normal;
+}
+
+.movies-register-page[dir="rtl"] .register-heading p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.movies-register-page[dir="rtl"] .form-label {
+  font-weight: 600;
+}
+
+.movies-register-page[dir="rtl"] .invalid-feedback {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.movies-register-page[dir="rtl"] .register-password-hint {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.movies-register-page[dir="rtl"] .register-login {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.movies-register-page[dir="rtl"] .movies-register-button {
+  font-weight: 700;
+}
+
+/* ===================================
+   KEYBOARD ACCESSIBILITY
+=================================== */
+
+.movies-register-page a:focus-visible,
+.movies-register-page button:focus-visible {
+  outline: 2px solid #ff626c;
+  outline-offset: 4px;
+}
+
+/* ===================================
+   TABLET
+=================================== */
+
+@media (max-width: 768px) {
+  .movies-register-page {
+    padding: 30px 15px;
   }
-  
-  #sign-in-form {
-    max-width: 330px;
+
+  .movies-register-page #movies-register-form {
+    padding: 30px;
   }
-  
-  .bootstrap-logo {
-    width: 72px;
-    height: 72px;
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 480px) {
+  .movies-register-page {
+    padding: 20px 12px;
   }
-  
-  .form-control:focus {
-    z-index: 5;
+
+  .movies-register-page #movies-register-form {
+    padding: 25px 20px;
+    border-radius: 12px;
   }
+
+  .movies-register-page .register-brand {
+    font-size: 25px;
+    margin-bottom: 20px;
+  }
+
+  .movies-register-page .register-heading {
+    margin-bottom: 20px;
+  }
+
+  .movies-register-page .register-heading h1 {
+    font-size: 24px;
+  }
+
+  .movies-register-page .register-heading p,
+  .movies-register-page[dir="rtl"] .register-heading p {
+    font-size: 12px;
+  }
+
+  .movies-register-page .form-control {
+    font-size: 16px;
+  }
+
+  .movies-register-page .register-field {
+    margin-bottom: 16px;
+  }
+
+  .movies-register-page .register-login {
+    margin-top: 20px;
+  }
+
+  .movies-register-page .register-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+  }
+}
+
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .movies-register-page *,
+  .movies-register-page *::before,
+  .movies-register-page *::after {
+    animation: none;
+    transition: none;
+  }
+
+  .movies-register-page .movies-register-button:hover {
+    transform: none;
+  }
+}

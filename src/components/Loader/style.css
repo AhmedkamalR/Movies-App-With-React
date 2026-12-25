@@ -1,0 +1,225 @@
+/* ===================================
+   MOVIES LAND LOADER
+=================================== */
+
+.movies-land-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 65vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+
+  background: radial-gradient(
+    ellipse at center,
+    #180405 0%,
+    #080808 40%,
+    #000000 80%
+  );
+
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Loader Animation Container */
+
+.movies-land-loader .loader-animation {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 110px;
+  height: 110px;
+
+  margin-bottom: 30px;
+}
+
+/* Outer Ring */
+
+.movies-land-loader .loader-ring {
+  position: absolute;
+  inset: 0;
+
+  border: 3px solid rgba(229, 9, 20, 0.12);
+  border-top-color: #e50914;
+  border-right-color: #e50914;
+  border-radius: 50%;
+
+  box-shadow: 0 0 25px rgba(229, 9, 20, 0.15);
+
+  animation: movies-loader-spin 1s linear infinite;
+}
+
+/* Inner Ring */
+
+.movies-land-loader .loader-inner-ring {
+  position: absolute;
+  inset: 12px;
+
+  border: 2px solid rgba(229, 9, 20, 0.08);
+  border-bottom-color: #ff3333;
+  border-radius: 50%;
+
+  animation: movies-loader-reverse-spin
+    1.5s linear infinite;
+}
+
+/* Letter M */
+
+.movies-land-loader .loader-letter {
+  color: #e50914;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+
+  text-shadow: 0 0 25px rgba(229, 9, 20, 0.5);
+
+  animation: movies-loader-pulse
+    1.8s ease-in-out infinite;
+}
+
+/* Brand Name */
+
+.movies-land-loader .loader-brand {
+  margin: 0 0 15px;
+
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 5px;
+
+  direction: ltr;
+}
+
+.movies-land-loader .loader-brand span {
+  color: #e50914;
+}
+
+/* Loading Message */
+
+.movies-land-loader .loader-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: #999999;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+/* Animated Dots */
+
+.movies-land-loader .loader-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.movies-land-loader .loader-dots span {
+  display: block;
+
+  width: 5px;
+  height: 5px;
+
+  background: #e50914;
+  border-radius: 50%;
+
+  animation: movies-loader-dots
+    1.4s ease-in-out infinite;
+}
+
+.movies-land-loader .loader-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.movies-land-loader .loader-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Animations */
+
+@keyframes movies-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes movies-loader-reverse-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes movies-loader-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes movies-loader-dots {
+  0%, 60%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}
+
+/* RTL Support */
+
+.movies-land-loader[dir="rtl"] .loader-message {
+  letter-spacing: normal;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+  .movies-land-loader {
+    min-height: 55vh;
+  }
+
+  .movies-land-loader .loader-animation {
+    width: 90px;
+    height: 90px;
+  }
+
+  .movies-land-loader .loader-letter {
+    font-size: 34px;
+  }
+
+  .movies-land-loader .loader-brand {
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+  .movies-land-loader .loader-message {
+    font-size: 12px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .movies-land-loader .loader-ring,
+  .movies-land-loader .loader-inner-ring,
+  .movies-land-loader .loader-letter,
+  .movies-land-loader .loader-dots span {
+    animation: none;
+  }
+}

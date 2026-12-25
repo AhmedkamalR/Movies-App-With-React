@@ -1,0 +1,716 @@
+
+/* ===================================
+   MOVIES LAND NAVBAR
+=================================== */
+
+.movies-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  width: 100%;
+  min-height: 72px;
+  padding: 0;
+  margin: 0;
+  background: rgba(10, 10, 10, 0.97);
+  border-bottom: 1px solid rgba(244, 6, 18, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-english, "Montserrat", sans-serif);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ===================================
+   LANGUAGE SUPPORT
+=================================== */
+
+.movies-navbar[dir="ltr"] {
+  direction: ltr;
+  font-family: "Montserrat", sans-serif;
+}
+
+.movies-navbar[dir="rtl"] {
+  direction: rtl;
+  font-family: "Cairo", sans-serif;
+}
+
+/* ===================================
+   NAVBAR CONTAINER
+=================================== */
+
+.movies-navbar .movies-navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  width: 100%;
+  max-width: 1600px;
+  min-height: 72px;
+  padding: 12px 32px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ===================================
+   BRAND
+=================================== */
+
+.movies-navbar .movies-navbar-brand,
+.movies-navbar .movies-navbar-brand span {
+  font-family: "Montserrat", sans-serif !important;
+}
+
+.movies-navbar .movies-navbar-brand {
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.25s ease;
+}
+
+.movies-navbar .movies-navbar-brand span {
+  color: #f40612;
+}
+
+.movies-navbar .movies-navbar-brand:hover {
+  opacity: 0.85;
+}
+
+/* ===================================
+   NAVIGATION CONTENT
+=================================== */
+
+.movies-navbar .movies-navbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* ===================================
+   NAVIGATION LINKS
+=================================== */
+
+.movies-navbar .movies-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.movies-navbar .movies-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #bbbbbb;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 10px 0;
+  transition: color 0.25s ease;
+}
+
+.movies-navbar .movies-nav-link:hover {
+  color: #ffffff;
+}
+
+.movies-navbar .movies-nav-active,
+.movies-navbar .movies-nav-active:hover {
+  color: #f40612;
+  font-weight: 800;
+}
+
+.movies-navbar .movies-nav-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #f40612;
+}
+
+/* ===================================
+   FAVOURITES
+=================================== */
+
+.movies-navbar .movies-heart-icon {
+  color: #f40612;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.movies-navbar .movies-fav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: #f40612;
+  color: #ffffff;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  direction: ltr;
+  flex-shrink: 0;
+}
+
+/* ===================================
+   NAVBAR ACTIONS
+=================================== */
+
+.movies-navbar .movies-navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ===================================
+   SEARCH BAR
+=================================== */
+
+.movies-navbar .movies-search-form {
+  display: flex;
+  align-items: center;
+  width: 220px;
+  min-width: 130px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  background: #202020;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.movies-navbar .movies-search-form:focus-within {
+  border-color: #f40612;
+  box-shadow: 0 0 0 3px rgba(244, 6, 18, 0.12);
+}
+
+/* Search Input */
+
+.movies-navbar .movies-search-form input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 12px;
+  background: transparent;
+  color: #ffffff;
+  border: none !important;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: start;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.movies-navbar .movies-search-form input:focus {
+  background: transparent;
+  color: #ffffff;
+  outline: none;
+  box-shadow: none;
+}
+
+.movies-navbar .movies-search-form input::placeholder {
+  color: #999999;
+  opacity: 1;
+}
+
+/* Remove Browser Default Search Clear Button */
+
+.movies-navbar
+.movies-search-form
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.movies-navbar
+.movies-search-form
+input[type="search"]::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.movies-navbar
+.movies-search-form
+input[type="search"]::-ms-clear {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ===================================
+   CUSTOM CLEAR SEARCH BUTTON
+=================================== */
+
+.movies-navbar .movies-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  margin: 0 3px;
+  background: transparent;
+  color: #999999;
+  border: none !important;
+  border-radius: 50%;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.movies-navbar .movies-search-clear:hover {
+  background: rgba(244, 6, 18, 0.12);
+  color: #ff414b;
+}
+
+.movies-navbar .movies-search-clear:active {
+  background: rgba(244, 6, 18, 0.2);
+}
+
+.movies-navbar .movies-search-clear svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ===================================
+   SEARCH SUBMIT BUTTON
+=================================== */
+
+.movies-navbar .movies-search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  min-width: 42px;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: #aaaaaa;
+  border: none !important;
+  border-inline-start: 1px solid #383838 !important;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.movies-navbar .movies-search-button:hover {
+  background: #f40612;
+  color: #ffffff;
+}
+
+.movies-navbar .movies-search-button:active {
+  background: #c90812;
+  color: #ffffff;
+}
+
+/* ===================================
+   LANGUAGE BUTTON
+=================================== */
+
+.movies-navbar .movies-language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 12px;
+  margin: 0;
+  background: #181818;
+  color: #dddddd;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.movies-navbar .movies-language-button span {
+  direction: ltr;
+  font-family: "Montserrat", sans-serif !important;
+}
+
+.movies-navbar .movies-language-button:hover {
+  border-color: #f40612;
+  color: #ffffff;
+  background: #242424;
+}
+
+/* ===================================
+   AUTHENTICATION LINKS
+=================================== */
+
+.movies-navbar .movies-auth-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.movies-navbar .movies-signin-link {
+  color: #dddddd;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.movies-navbar .movies-signin-link:hover,
+.movies-navbar .movies-auth-active {
+  color: #f40612;
+}
+
+.movies-navbar .movies-signup-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 18px;
+  background: #f40612;
+  color: #ffffff;
+  border: 1px solid #f40612;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.movies-navbar .movies-signup-link:hover {
+  background: #c90812;
+  border-color: #c90812;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(244, 6, 18, 0.25);
+}
+
+.movies-navbar .movies-signup-active {
+  background: transparent;
+  color: #f40612;
+  border-color: #f40612;
+}
+
+/* ===================================
+   ARABIC TYPOGRAPHY
+=================================== */
+
+.movies-navbar[dir="rtl"] .movies-nav-link,
+.movies-navbar[dir="rtl"] .movies-signin-link {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.movies-navbar[dir="rtl"] .movies-nav-active {
+  font-weight: 800;
+}
+
+.movies-navbar[dir="rtl"] .movies-signup-link {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.movies-navbar[dir="rtl"] .movies-search-form input {
+  font-size: 13px;
+  letter-spacing: normal;
+}
+
+/* ===================================
+   KEYBOARD ACCESSIBILITY
+=================================== */
+
+.movies-navbar a:focus-visible,
+.movies-navbar button:focus-visible {
+  outline: 2px solid #ff626c;
+  outline-offset: 4px;
+}
+
+.movies-navbar .movies-search-button:focus-visible,
+.movies-navbar .movies-search-clear:focus-visible {
+  outline: 2px solid #ff626c;
+  outline-offset: -3px;
+}
+
+/* ===================================
+   MOBILE MENU BUTTON
+=================================== */
+
+.movies-navbar .movies-navbar-toggler {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: #181818;
+  color: #ffffff;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.movies-navbar .movies-navbar-toggler:hover {
+  background: #242424;
+  border-color: #f40612;
+}
+
+/* ===================================
+   SMALL DESKTOP
+=================================== */
+
+@media (max-width: 1200px) {
+  .movies-navbar .movies-navbar-container {
+    padding: 12px 20px;
+    gap: 20px;
+  }
+
+  .movies-navbar .movies-navbar-brand {
+    font-size: 21px;
+  }
+
+  .movies-navbar .movies-navbar-content {
+    gap: 16px;
+  }
+
+  .movies-navbar .movies-navbar-links {
+    gap: 16px;
+  }
+
+  .movies-navbar .movies-navbar-actions {
+    gap: 12px;
+  }
+
+  .movies-navbar .movies-search-form {
+    width: 170px;
+  }
+
+  .movies-navbar .movies-search-button {
+    width: 36px;
+    min-width: 36px;
+  }
+
+  .movies-navbar .movies-search-clear {
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    margin: 0 2px;
+  }
+
+  .movies-navbar .movies-auth-links {
+    gap: 10px;
+  }
+
+  .movies-navbar .movies-signup-link {
+    padding: 10px 14px;
+  }
+}
+
+/* ===================================
+   TABLET & MOBILE MENU
+=================================== */
+
+@media (max-width: 1050px) {
+  .movies-navbar .movies-navbar-container {
+    flex-wrap: wrap;
+    min-height: 65px;
+    gap: 0;
+    padding: 12px 20px;
+  }
+
+  .movies-navbar .movies-navbar-toggler {
+    display: inline-flex;
+  }
+
+  .movies-navbar .movies-navbar-content {
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    max-height: calc(100vh - 75px);
+    max-height: calc(100dvh - 75px);
+    overflow-y: auto;
+    padding: 20px 0 10px;
+  }
+
+  .movies-navbar .movies-menu-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    animation: movies-navbar-open 0.25s ease-out;
+  }
+
+  .movies-navbar .movies-navbar-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .movies-navbar .movies-nav-link {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: start;
+  }
+
+  .movies-navbar .movies-nav-active {
+    background: rgba(244, 6, 18, 0.1);
+  }
+
+  .movies-navbar .movies-nav-active::after {
+    display: none;
+  }
+
+  .movies-navbar .movies-navbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #292929;
+  }
+
+  .movies-navbar .movies-search-form {
+    width: 100%;
+    height: 44px;
+  }
+
+  .movies-navbar .movies-search-button {
+    width: 44px;
+    min-width: 44px;
+  }
+
+  .movies-navbar .movies-search-clear {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    margin: 0 4px;
+    font-size: 14px;
+  }
+
+  .movies-navbar .movies-language-button {
+    align-self: flex-start;
+  }
+
+  .movies-navbar .movies-auth-links {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .movies-navbar .movies-signin-link,
+  .movies-navbar .movies-signup-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .movies-navbar .movies-signin-link {
+    border: 1px solid #383838;
+  }
+}
+
+/* ===================================
+   MOBILE MENU ANIMATION
+=================================== */
+
+@keyframes movies-navbar-open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================================
+   SMALL MOBILE SCREENS
+=================================== */
+
+@media (max-width: 480px) {
+  .movies-navbar .movies-navbar-container {
+    padding: 10px 15px;
+  }
+
+  .movies-navbar .movies-navbar-brand {
+    font-size: 20px;
+  }
+
+  .movies-navbar .movies-search-form input,
+  .movies-navbar[dir="rtl"] .movies-search-form input {
+    font-size: 16px;
+  }
+}
+
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .movies-navbar *,
+  .movies-navbar *::before,
+  .movies-navbar *::after {
+    animation: none;
+    transition: none;
+  }
+
+  .movies-navbar .movies-signup-link:hover {
+    transform: none;
+  }
+}

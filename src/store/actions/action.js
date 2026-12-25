@@ -1,16 +1,15 @@
-import { ADD_FAV } from "./types";
-import { REMOVE_FAV } from "./types";
+import { ADD_FAV, REMOVE_FAV } from "./types";
 
-export const addToFavourites = (payload) => {
-  return {
-    type: ADD_FAV,
-    payload,
-  };
-};
+// Add Movie to Favourites
 
-export const deletefromFavourites = (payload) => {
-  return {
-    type: REMOVE_FAV,
-    payload,
-  };
-};
+export const addToFavourites = (movie) => ({
+  type: ADD_FAV,
+  payload: movie,
+});
+
+// Remove Movie from Favourites
+
+export const deletefromFavourites = (movieId) => ({
+  type: REMOVE_FAV,
+  payload: movieId,
+});
