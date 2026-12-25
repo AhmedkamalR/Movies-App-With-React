@@ -1,8 +1,8 @@
 import { SET_LOADER } from "./types";
 
-export const setLoader = (payload) => {
-  return {
-    type: SET_LOADER,
-    payload,
-  };
-};
+// Update Global Loading State
+
+export const setLoader = (isLoading) => ({
+  type: SET_LOADER,
+  payload: isLoading,
+});
