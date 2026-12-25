@@ -1,0 +1,406 @@
+/* =========================
+   Favourites Page
+========================= */
+
+.movies-favourites-page {
+  width: 100%;
+  max-width: 1600px;
+  min-height: calc(100vh - 72px);
+
+  margin: 0 auto;
+  padding: 40px 5% 50px;
+
+  box-sizing: border-box;
+  background: #000000;
+  color: #ffffff;
+
+  font-family: "Montserrat", sans-serif;
+}
+
+/* =========================
+   Page Header
+========================= */
+
+.movies-favourites-page .favourites-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-bottom: 26px;
+  margin-bottom: 32px;
+
+  border-bottom: 1px solid #252525;
+}
+
+.movies-favourites-page .favourites-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.movies-favourites-page .favourites-header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+
+  background: rgba(244, 6, 18, 0.1);
+  border: 1px solid rgba(244, 6, 18, 0.3);
+  border-radius: 14px;
+
+  color: #f40612;
+  font-size: 28px;
+}
+
+.movies-favourites-page .favourites-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #f40612;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.movies-favourites-page .favourites-heading h1 {
+  margin: 0 0 8px;
+
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.movies-favourites-page .favourites-heading p {
+  margin: 0;
+
+  color: #999999;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================
+   Favourites Counter
+========================= */
+
+.movies-favourites-page .favourites-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-width: 85px;
+  padding: 12px 18px;
+
+  background: #141414;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.movies-favourites-page .favourites-counter svg {
+  color: #f40612;
+  font-size: 14px;
+}
+
+.movies-favourites-page .favourites-counter strong {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.movies-favourites-page .favourites-counter span {
+  color: #999999;
+  font-size: 11px;
+}
+
+/* =========================
+   Movies Grid
+========================= */
+
+.movies-favourites-page .favourites-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  );
+
+  gap: 24px;
+}
+
+.movies-favourites-page .favourites-grid-item {
+  display: flex;
+  min-width: 0;
+}
+
+.movies-favourites-page .favourites-grid-item
+.movies-land-card {
+  width: 100%;
+}
+
+/* =========================
+   Empty State
+========================= */
+
+.movies-favourites-page .favourites-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 420px;
+  padding: 50px 20px;
+
+  text-align: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(244, 6, 18, 0.06),
+    transparent 65%
+  );
+}
+
+/* Empty State Heart */
+
+.movies-favourites-page .favourites-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 110px;
+  height: 110px;
+
+  margin-bottom: 28px;
+
+  background: rgba(244, 6, 18, 0.08);
+  border: 1px solid rgba(244, 6, 18, 0.2);
+  border-radius: 50%;
+
+  color: #f40612;
+  font-size: 45px;
+
+  box-shadow: 0 0 50px rgba(244, 6, 18, 0.08);
+}
+
+.movies-favourites-page .favourites-empty h2 {
+  margin: 0 0 15px;
+
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.movies-favourites-page .favourites-empty p {
+  max-width: 440px;
+  margin: 0 0 30px;
+
+  color: #999999;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================
+   Explore Movies Button
+========================= */
+
+.movies-favourites-page .favourites-explore-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 48px;
+  padding: 14px 26px;
+
+  background: #f40612;
+  border: 1px solid #f40612;
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition: all 0.25s ease;
+}
+
+.movies-favourites-page .favourites-explore-button:hover {
+  background: #c90812;
+  border-color: #c90812;
+  color: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 25px rgba(244, 6, 18, 0.25);
+}
+
+.movies-favourites-page .favourites-arrow {
+  font-size: 12px;
+  transition: transform 0.25s ease;
+}
+
+.movies-favourites-page
+.favourites-explore-button:hover
+.favourites-arrow {
+  transform: translateX(4px);
+}
+
+.movies-favourites-page
+.favourites-explore-button:focus-visible {
+  outline: 2px solid #ff626c;
+  outline-offset: 4px;
+}
+
+/* =========================
+   RTL Support
+========================= */
+
+.movies-favourites-page[dir="rtl"]
+.favourites-arrow {
+  transform: rotate(180deg);
+}
+
+.movies-favourites-page[dir="rtl"]
+.favourites-explore-button:hover
+.favourites-arrow {
+  transform: rotate(180deg) translateX(4px);
+}
+
+.movies-favourites-page[dir="rtl"]
+.favourites-eyebrow {
+  letter-spacing: normal;
+}
+
+/* =========================
+   Laptop
+========================= */
+
+@media (max-width: 1200px) {
+  .movies-favourites-page .favourites-grid {
+    grid-template-columns: repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+    gap: 20px;
+  }
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 850px) {
+  .movies-favourites-page {
+    padding: 30px 4% 40px;
+  }
+
+  .movies-favourites-page .favourites-grid {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+    gap: 16px;
+  }
+
+  .movies-favourites-page .favourites-heading h1 {
+    font-size: 26px;
+  }
+
+  .movies-favourites-page .favourites-header-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 576px) {
+  .movies-favourites-page {
+    padding: 24px 12px 35px;
+  }
+
+  .movies-favourites-page .favourites-header {
+    gap: 10px;
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+  }
+
+  .movies-favourites-page .favourites-header-icon {
+    display: none;
+  }
+
+  .movies-favourites-page .favourites-heading h1 {
+    font-size: 22px;
+  }
+
+  .movies-favourites-page .favourites-heading p {
+    font-size: 11px;
+  }
+
+  .movies-favourites-page .favourites-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .movies-favourites-page .favourites-counter {
+    min-width: 55px;
+    padding: 8px 12px;
+  }
+
+  .movies-favourites-page .favourites-counter strong {
+    font-size: 20px;
+  }
+
+  .movies-favourites-page .favourites-grid {
+    gap: 12px;
+  }
+
+  .movies-favourites-page .favourites-empty {
+    min-height: 350px;
+    padding: 35px 15px;
+  }
+
+  .movies-favourites-page .favourites-empty-icon {
+    width: 85px;
+    height: 85px;
+    font-size: 35px;
+  }
+
+  .movies-favourites-page .favourites-empty h2 {
+    font-size: 23px;
+  }
+
+  .movies-favourites-page .favourites-empty p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 340px) {
+  .movies-favourites-page .favourites-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .movies-favourites-page * {
+    transition: none !important;
+  }
+
+  .movies-favourites-page
+  .favourites-explore-button:hover {
+    transform: none;
+  }
+}
