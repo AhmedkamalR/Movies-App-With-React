@@ -1,17 +1,584 @@
-#main-container {
-    place-items: center center;
+/* ===================================
+   MOVIES LAND - LOGIN PAGE
+=================================== */
+
+.movies-login-page {
+  min-height: calc(100vh - 72px);
+  min-height: calc(100dvh - 72px);
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+  margin: 0;
+
+  box-sizing: border-box;
+
+  font-family: "Montserrat", sans-serif;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.85)
+    ),
+    url("https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #080808;
+}
+
+/* ===================================
+   LANGUAGE SUPPORT
+=================================== */
+
+.movies-login-page[dir="ltr"] {
+  direction: ltr;
+  font-family: "Montserrat", sans-serif;
+}
+
+.movies-login-page[dir="rtl"] {
+  direction: rtl;
+  font-family: "Cairo", sans-serif;
+}
+
+/* ===================================
+   ISOLATED LOGIN CONTAINER
+=================================== */
+
+.movies-login-page #movies-login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 100%;
+
+  margin: 0 auto;
+  padding: 0;
+
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* ===================================
+   LOGIN FORM CARD
+=================================== */
+
+.movies-login-page #movies-login-form {
+  width: 100%;
+  max-width: 440px;
+
+  padding: 40px;
+  margin: 0;
+
+  background: rgba(10, 10, 10, 0.88) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6);
+
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* ===================================
+   MOVIES LAND BRAND
+=================================== */
+
+.movies-login-page .login-brand,
+.movies-login-page .login-brand span {
+  font-family: "Montserrat", sans-serif !important;
+}
+
+.movies-login-page .login-brand {
+  direction: ltr;
+  unicode-bidi: isolate;
+
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: #ffffff;
+  text-align: center;
+
+  margin-bottom: 30px;
+}
+
+.movies-login-page .login-brand span {
+  color: #f40612;
+}
+
+/* ===================================
+   LOGIN HEADING
+=================================== */
+
+.movies-login-page .login-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.movies-login-page .login-heading h1 {
+  color: #ffffff;
+
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.4;
+
+  margin: 0 0 10px;
+}
+
+.movies-login-page .login-heading p {
+  color: #bbbbbb;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  margin: 0;
+}
+
+/* ===================================
+   FORM FIELDS
+=================================== */
+
+.movies-login-page .login-field {
+  margin-bottom: 22px;
+  text-align: start;
+}
+
+.movies-login-page .form-label {
+  display: block;
+
+  color: #eeeeee;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  margin-bottom: 8px;
+
+  text-align: start;
+}
+
+.movies-login-page .form-control {
+  width: 100%;
+  min-height: 52px;
+
+  padding: 14px 16px;
+
+  background-color: #202020;
+
+  border: 1px solid #383838;
+  border-radius: 8px;
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  text-align: start;
+
+  box-shadow: none;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.movies-login-page .form-control::placeholder {
+  color: #999999;
+  opacity: 1;
+}
+
+.movies-login-page .form-control:focus {
+  background-color: #262626;
+  color: #ffffff;
+
+  border-color: #f40612;
+
+  outline: none;
+
+  box-shadow: 0 0 0 3px rgba(244, 6, 18, 0.12);
+}
+
+/* ===================================
+   INPUT DIRECTION
+=================================== */
+
+.movies-login-page .form-control[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+.movies-login-page .form-control[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ===================================
+   VALIDATION STATES
+=================================== */
+
+.movies-login-page .form-control.is-invalid {
+  border-color: #ff4d57;
+
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+
+.movies-login-page .form-control.is-invalid:focus {
+  border-color: #ff4d57;
+
+  box-shadow: 0 0 0 3px rgba(255, 77, 87, 0.15);
+}
+
+/* LTR Validation Icon */
+
+.movies-login-page .form-control[dir="ltr"].is-invalid {
+  padding-left: 16px;
+  padding-right: 42px;
+
+  background-position: right 14px center;
+}
+
+/* RTL Validation Icon */
+
+.movies-login-page .form-control[dir="rtl"].is-invalid {
+  padding-right: 16px;
+  padding-left: 42px;
+
+  background-position: left 14px center;
+}
+
+/* Validation Error Message */
+
+.movies-login-page .invalid-feedback {
+  color: #ff626c;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+
+  margin-top: 6px;
+
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* ===================================
+   BROWSER AUTOFILL
+=================================== */
+
+.movies-login-page .form-control:-webkit-autofill,
+.movies-login-page .form-control:-webkit-autofill:hover,
+.movies-login-page .form-control:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #202020 inset;
+  -webkit-text-fill-color: #ffffff;
+
+  caret-color: #ffffff;
+}
+
+/* ===================================
+   REMEMBER ME
+=================================== */
+
+.movies-login-page .login-options {
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 25px;
+
+  color: #bbbbbb;
+  font-size: 13px;
+}
+
+/* Reset Bootstrap Checkbox Layout */
+
+.movies-login-page .login-options .form-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 20px;
+
+  padding: 0;
+  margin: 0;
+}
+
+.movies-login-page .form-check-input {
+  position: static;
+  float: none;
+
+  width: 16px;
+  height: 16px;
+
+  padding: 0;
+  margin: 0;
+
+  flex-shrink: 0;
+
+  background-color: #252525;
+
+  border: 1px solid #666666;
+  border-radius: 4px;
+
+  cursor: pointer;
+}
+
+.movies-login-page .form-check-input:checked {
+  background-color: #f40612;
+  border-color: #f40612;
+}
+
+.movies-login-page .form-check-input:focus {
+  border-color: #f40612;
+
+  box-shadow: 0 0 0 3px rgba(244, 6, 18, 0.15);
+}
+
+.movies-login-page .form-check-label {
+  color: #bbbbbb;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ===================================
+   SIGN IN BUTTON
+=================================== */
+
+.movies-login-page .movies-login-button {
+  width: 100%;
+  min-height: 50px;
+
+  padding: 12px 20px;
+
+  background-color: #f40612 !important;
+  color: #ffffff !important;
+
+  border: none !important;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.movies-login-page .movies-login-button:hover:not(:disabled) {
+  background-color: #c90812 !important;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 20px rgba(244, 6, 18, 0.3);
+}
+
+.movies-login-page .movies-login-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+  pointer-events: auto;
+
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================================
+   REGISTER LINK
+=================================== */
+
+.movies-login-page .login-register {
+  margin-top: 25px;
+
+  text-align: center;
+
+  color: #bbbbbb;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.movies-login-page .login-register a {
+  color: #ffffff;
+
+  font-weight: 800;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.movies-login-page .login-register a:hover {
+  color: #f40612;
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+
+.movies-login-page .login-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+
+  border-top: 1px solid #333333;
+
+  text-align: center;
+
+  color: #aaaaaa;
+
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.movies-login-page .login-footer span[dir="ltr"] {
+  display: inline-block;
+
+  direction: ltr;
+  unicode-bidi: isolate;
+
+  font-family: "Montserrat", sans-serif !important;
+}
+
+/* ===================================
+   ARABIC TYPOGRAPHY
+=================================== */
+
+.movies-login-page[dir="rtl"] .login-heading h1 {
+  font-weight: 800;
+  letter-spacing: normal;
+}
+
+.movies-login-page[dir="rtl"] .login-heading p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.movies-login-page[dir="rtl"] .form-label {
+  font-weight: 600;
+}
+
+.movies-login-page[dir="rtl"] .invalid-feedback {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.movies-login-page[dir="rtl"] .login-register {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.movies-login-page[dir="rtl"] .movies-login-button {
+  font-weight: 700;
+}
+
+/* ===================================
+   KEYBOARD ACCESSIBILITY
+=================================== */
+
+.movies-login-page a:focus-visible,
+.movies-login-page button:focus-visible {
+  outline: 2px solid #ff626c;
+  outline-offset: 4px;
+}
+
+/* ===================================
+   TABLET
+=================================== */
+
+@media (max-width: 768px) {
+  .movies-login-page {
+    padding: 30px 15px;
+  }
+
+  .movies-login-page #movies-login-form {
+    padding: 30px;
+  }
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 480px) {
+  .movies-login-page {
+    padding: 20px 12px;
+  }
+
+  .movies-login-page #movies-login-form {
+    padding: 25px 20px;
+
+    border-radius: 12px;
+  }
+
+  .movies-login-page .login-brand {
+    font-size: 25px;
+    margin-bottom: 25px;
+  }
+
+  .movies-login-page .login-heading {
+    margin-bottom: 25px;
+  }
+
+  .movies-login-page .login-heading h1 {
+    font-size: 24px;
+  }
+
+  .movies-login-page .login-heading p,
+  .movies-login-page[dir="rtl"] .login-heading p {
+    font-size: 12px;
+  }
+
+  .movies-login-page .form-control {
+    font-size: 16px;
+  }
+
+  .movies-login-page .login-field {
+    margin-bottom: 18px;
+  }
+
+  .movies-login-page .login-register {
     margin-top: 20px;
   }
-  
-  #sign-in-form {
-    max-width: 330px;
+
+  .movies-login-page .login-footer {
+    margin-top: 20px;
+    padding-top: 15px;
   }
-  
-  .bootstrap-logo {
-    width: 72px;
-    height: 72px;
+}
+
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .movies-login-page *,
+  .movies-login-page *::before,
+  .movies-login-page *::after {
+    animation: none;
+    transition: none;
   }
-  
-  .form-control:focus {
-    z-index: 5;
+
+  .movies-login-page .movies-login-button:hover {
+    transform: none;
   }
+}

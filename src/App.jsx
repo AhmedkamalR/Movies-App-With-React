@@ -1,52 +1,159 @@
-import React, { Suspense ,useState} from "react";
+
+import React, {
+  Suspense,
+  useState,
+  useEffect,
+  useMemo,
+} from "react";
+
 import "./App.css";
-import { BrowserRouter, Route, Switch } from "react-router-dom";
-import Navbar from "./components/Navbar/Navbar";
-import Home from "./components/Home/Home.jsx";
-import Loader from './components/Loader/Loader';
+
+import {
+  BrowserRouter,
+  Route,
+  Switch,
+} from "react-router-dom";
+
 import { Provider } from "react-redux";
+
+import Navbar from "./components/Navbar/Navbar";
+import Loader from "./components/Loader/Loader";
 import store from "./store/store";
 
-// const Home = React.lazy(() => import("./components/Home/Home.jsx"));
-const Login = React.lazy(() => import("./components/Login/Login"));
+// Lazy Loaded Pages
+
+const Home = React.lazy(() =>
+  import("./components/Home/Home.jsx")
+);
+
+const Login = React.lazy(() =>
+  import("./components/Login/Login")
+);
+
 const Register = React.lazy(() =>
   import("./components/Register/Register")
 );
-const NotFound = React.lazy(() => import("./pages/NotFound.jsx"));
-const Movies = React.lazy(() => import("./pages/Movies"));
-const MovieDetails = React.lazy(() => import("./pages/MovieDetails"));
-const Favourite = React.lazy(() => import("./components/Favourites/Favourite"));
-export const LanguageContext = React.createContext();
+
+const Movies = React.lazy(() =>
+  import("./pages/Movies")
+);
+
+const MovieDetails = React.lazy(() =>
+  import("./pages/MovieDetails")
+);
+
+const Favourite = React.lazy(() =>
+  import("./components/Favourites/Favourite")
+);
+
+const NotFound = React.lazy(() =>
+  import("./pages/NotFound.jsx")
+);
+
+// Language Context
+
+export const LanguageContext = React.createContext({
+  language: "en",
+  setLanguage: () => {},
+});
 
 function App() {
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState(() => {
+    const savedLanguage = localStorage.getItem(
+      "movies-land-language"
+    );
+
+    return savedLanguage === "ar" ? "ar" : "en";
+  });
+
+  const isArabic = language === "ar";
+
+  // Save Language and Update Document Direction
+
+  useEffect(() => {
+    localStorage.setItem(
+      "movies-land-language",
+      language
+    );
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir = isArabic
+      ? "rtl"
+      : "ltr";
+  }, [language, isArabic]);
+
+  // Language Context Value
+
+  const languageContextValue = useMemo(
+    () => ({
+      language,
+      setLanguage,
+    }),
+    [language]
+  );
+
   return (
-    <div className="App scroll-hide">
-     <Provider store={store}>
-      <LanguageContext.Provider value={{ language, setLanguage }}>
-      <BrowserRouter>
-        <Navbar />
-        <div
-            className="container mx-auto"
-            dir={language === "en" ? "ltr" : "rtl"}
+    <Provider store={store}>
+      <LanguageContext.Provider
+        value={languageContextValue}
+      >
+        <BrowserRouter>
+          <div
+            className="App movies-land-app"
+            dir={isArabic ? "rtl" : "ltr"}
           >
-        <Suspense fallback={<Loader />}>
-        <Switch>
-          <Route path={"/"} exact component={Home} />
-          {/* <Route path={"/"} exact component={Search} /> */}
-          <Route path="/Movies" exact component={Movies} />
-          <Route path="/Movies/:id" exact component={MovieDetails} />
-          <Route path="/Favourites" exact component={Favourite} />
-          <Route path={"/Login"} exact component={Login} />
-          <Route path={"/Register"} exact component={Register} />
-          <Route path={"*"} component={NotFound} />
-        </Switch>       
-        </Suspense>
-        </div>
-      </BrowserRouter>
+            <Navbar />
+
+            <div className="movies-land-main">
+              <Suspense fallback={<Loader />}>
+                <Switch>
+
+                  <Route
+                    path="/"
+                    exact
+                    component={Home}
+                  />
+
+                  <Route
+                    path="/Movies"
+                    exact
+                    component={Movies}
+                  />
+
+                  <Route
+                    path="/Movies/:id"
+                    exact
+                    component={MovieDetails}
+                  />
+
+                  <Route
+                    path="/Favourites"
+                    exact
+                    component={Favourite}
+                  />
+
+                  <Route
+                    path="/Login"
+                    exact
+                    component={Login}
+                  />
+
+                  <Route
+                    path="/Register"
+                    exact
+                    component={Register}
+                  />
+
+                  <Route component={NotFound} />
+
+                </Switch>
+              </Suspense>
+            </div>
+          </div>
+        </BrowserRouter>
       </LanguageContext.Provider>
     </Provider>
-    </div>
   );
 }
 

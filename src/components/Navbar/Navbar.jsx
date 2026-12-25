@@ -1,122 +1,342 @@
-import React,{ useContext} from "react";
-import { Link } from "react-router-dom";
-import { NavLink } from "react-router-dom";
+
+import {
+  useContext,
+  useState,
+  useEffect,
+} from "react";
+
+import {
+  Link,
+  NavLink,
+  useHistory,
+  useLocation,
+} from "react-router-dom";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart } from "@fortawesome/free-solid-svg-icons";
+
+import {
+  faHeart,
+  faSearch,
+  faGlobe,
+  faBars,
+  faTimes,
+} from "@fortawesome/free-solid-svg-icons";
+
 import { useSelector } from "react-redux";
 import { LanguageContext } from "../../App";
 
-export default function Navbar() {
-  const favNumber = useSelector((state) => state.favNumber);
-  const { language, setLanguage } = useContext(LanguageContext);
+import "./style.css";
 
-  const handelLangaugeChange = () => {
-    language === "en" ? setLanguage("ar") : setLanguage("en");
+// Navbar Translations
+
+const translations = {
+  en: {
+    home: "Home",
+    movies: "Movies",
+    favourites: "Favourites",
+    searchPlaceholder: "Search movies...",
+    searchLabel: "Search movies",
+    search: "Search",
+    clearSearch: "Clear search",
+    signIn: "Sign In",
+    signUp: "Sign Up",
+    openMenu: "Open navigation",
+    closeMenu: "Close navigation",
+    switchLanguage: "Switch to Arabic",
+    navigation: "Main navigation",
+  },
+
+  ar: {
+    home: "الرئيسية",
+    movies: "الأفلام",
+    favourites: "المفضلة",
+    searchPlaceholder: "ابحث عن فيلم...",
+    searchLabel: "البحث عن الأفلام",
+    search: "بحث",
+    clearSearch: "مسح البحث",
+    signIn: "تسجيل الدخول",
+    signUp: "إنشاء حساب",
+    openMenu: "فتح القائمة",
+    closeMenu: "إغلاق القائمة",
+    switchLanguage: "التبديل إلى الإنجليزية",
+    navigation: "القائمة الرئيسية",
+  },
+};
+
+export default function Navbar() {
+  const history = useHistory();
+  const location = useLocation();
+
+  const favNumber = useSelector(
+    (state) => state.favourites.length
+  );
+
+  const { language, setLanguage } =
+    useContext(LanguageContext);
+
+  const isArabic = language === "ar";
+  const locale = isArabic ? "ar-EG" : "en-US";
+
+  const t = translations[language] || translations.en;
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Synchronize search with URL
+
+  useEffect(() => {
+    const params = new URLSearchParams(
+      location.search
+    );
+
+    const query =
+      location.pathname.toLowerCase() === "/movies"
+        ? params.get("search") || ""
+        : "";
+
+    setSearchQuery(query);
+    setMenuOpen(false);
+
+  }, [location.pathname, location.search]);
+
+  // Change Language
+
+  const handleLanguageChange = () => {
+    setLanguage(language === "en" ? "ar" : "en");
   };
+
+  // Close Mobile Menu
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  // Search Movies
+
+  const handleSearch = (event) => {
+    event.preventDefault();
+
+    const query = searchQuery.trim();
+
+    if (!query) {
+      history.push("/Movies");
+      closeMenu();
+      return;
+    }
+
+    const params = new URLSearchParams({
+      search: query,
+    });
+
+    history.push(`/Movies?${params.toString()}`);
+
+    closeMenu();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  // Clear Search
+
+  const clearSearch = () => {
+    setSearchQuery("");
+
+    if (
+      location.pathname.toLowerCase() === "/movies" &&
+      new URLSearchParams(location.search).has("search")
+    ) {
+      history.push("/Movies");
+    }
+  };
+
   return (
-    <nav className="navbar navbar-expand-lg  navbar-dark bg-dark">
-      <div className="container-fluid">
-        <Link className="navbar-brand" to="/">
-          Movies Land
-        </Link>
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="/navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
+    <nav
+      className="movies-navbar navbar navbar-expand-lg"
+      dir={isArabic ? "rtl" : "ltr"}
+      aria-label={t.navigation}
+    >
+      <div className="movies-navbar-container">
+
+        {/* Brand */}
+
+        <Link
+          className="movies-navbar-brand"
+          to="/"
+          onClick={closeMenu}
+          dir="ltr"
         >
-          <span className="navbar-toggler-icon"></span>
+          MOVIES <span>LAND</span>
+        </Link>
+
+        {/* Mobile Menu Button */}
+
+        <button
+          className="movies-navbar-toggler"
+          type="button"
+          onClick={() =>
+            setMenuOpen((previous) => !previous)
+          }
+          aria-controls="moviesNavbarNav"
+          aria-expanded={menuOpen}
+          aria-label={
+            menuOpen ? t.closeMenu : t.openMenu
+          }
+        >
+          <FontAwesomeIcon
+            icon={menuOpen ? faTimes : faBars}
+          />
         </button>
-        <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav">
-            <li className="nav-item">
+
+        {/* Navigation Content */}
+
+        <div
+          id="moviesNavbarNav"
+          className={`movies-navbar-content ${
+            menuOpen ? "movies-menu-open" : ""
+          }`}
+        >
+
+          {/* Main Navigation */}
+
+          <ul className="movies-navbar-links">
+
+            <li>
               <NavLink
-                className="nav-link "
-                activeStyle={{
-                  fontWeight: "bold",
-                  color: "red",
-                }}
                 exact
                 to="/"
+                className="movies-nav-link"
+                activeClassName="movies-nav-active"
+                onClick={closeMenu}
               >
-                Home
+                {t.home}
               </NavLink>
             </li>
-            <li className="nav-item">
+
+            <li>
               <NavLink
-                className="nav-link"
-                activeStyle={{
-                  fontWeight: "bold",
-                  color: "red",
-                }}
                 to="/Movies"
+                className="movies-nav-link"
+                activeClassName="movies-nav-active"
+                onClick={closeMenu}
               >
-                Movies
+                {t.movies}
               </NavLink>
             </li>
-            <li className="nav-item">
+
+            <li>
               <NavLink
-                className="nav-link"
-                activeStyle={{
-                  fontWeight: "bold",
-                  color: "red",
-                }}
                 to="/Favourites"
+                className="movies-nav-link movies-favourites"
+                activeClassName="movies-nav-active"
+                onClick={closeMenu}
               >
-                <span style={{ color: "white" }}> Favourites </span> {favNumber}
                 <FontAwesomeIcon
-                  style={{ color: "gold" }}
                   icon={faHeart}
-                  size="lg"
-                ></FontAwesomeIcon>
+                  className="movies-heart-icon"
+                />
+
+                <span>{t.favourites}</span>
+
+                {favNumber > 0 && (
+                  <span className="movies-fav-count">
+                    {new Intl.NumberFormat(locale).format(
+                      favNumber
+                    )}
+                  </span>
+                )}
               </NavLink>
             </li>
-            <li className="nav-item">
-              <NavLink
-                className="nav-link"
-                activeStyle={{
-                  fontWeight: "bold",
-                  color: "red",
-                }}
-                to="/Login"
-              >
-                Login
-              </NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink
-                className="nav-link"
-                activeStyle={{
-                  fontWeight: "bold",
-                  color: "red",
-                }}
-                to="/Register"
-              >
-                Register
-              </NavLink>
-            </li>
-            <form className="d-flex">
-              <input
-                className="form-control mx-0"
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-              />
-              <button className="btn btn-outline-success mx-1 " type="submit">
-              {language === "en" ? "Search" : " بحث "}
-              </button>
-            </form>
-            <button
-                  onClick={handelLangaugeChange}
-                  className="btn btn-warning mx-5"
-                >
-                  {language}
-                </button>
 
           </ul>
+
+          {/* Navbar Actions */}
+
+          <div className="movies-navbar-actions">
+
+            {/* Search Form */}
+
+            <form
+              className="movies-search-form"
+              onSubmit={handleSearch}
+              role="search"
+            >
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(event) =>
+                  setSearchQuery(event.target.value)
+                }
+                placeholder={t.searchPlaceholder}
+                aria-label={t.searchLabel}
+                autoComplete="off"
+                maxLength={200}
+                dir="auto"
+              />
+
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="movies-search-clear"
+                  onClick={clearSearch}
+                  aria-label={t.clearSearch}
+                  title={t.clearSearch}
+                >
+                  <FontAwesomeIcon icon={faTimes} />
+                </button>
+              )}
+
+              <button
+                type="submit"
+                className="movies-search-button"
+                aria-label={t.search}
+                title={t.search}
+              >
+                <FontAwesomeIcon icon={faSearch} />
+              </button>
+            </form>
+
+            {/* Language Switcher */}
+
+            <button
+              type="button"
+              onClick={handleLanguageChange}
+              className="movies-language-button"
+              aria-label={t.switchLanguage}
+              title={t.switchLanguage}
+            >
+              <FontAwesomeIcon icon={faGlobe} />
+
+              <span dir="ltr">
+                {language.toUpperCase()}
+              </span>
+            </button>
+
+            {/* Authentication Links */}
+
+            <div className="movies-auth-links">
+
+              <NavLink
+                to="/Login"
+                className="movies-signin-link"
+                activeClassName="movies-auth-active"
+                onClick={closeMenu}
+              >
+                {t.signIn}
+              </NavLink>
+
+              <NavLink
+                to="/Register"
+                className="movies-signup-link"
+                activeClassName="movies-signup-active"
+                onClick={closeMenu}
+              >
+                {t.signUp}
+              </NavLink>
+
+            </div>
+          </div>
         </div>
       </div>
     </nav>
