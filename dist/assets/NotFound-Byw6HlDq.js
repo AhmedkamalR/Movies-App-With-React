@@ -1,1 +1,0 @@
-import"./rolldown-runtime-QTnfLwEv.js";import{_ as e,d as t}from"./index-C-sxhUso.js";e();var n=t();function r(){return(0,n.jsx)(`h3`,{children:`404 - NotFound`})}export{r as default};
